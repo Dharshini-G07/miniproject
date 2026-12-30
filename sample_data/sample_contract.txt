@@ -1,0 +1,25 @@
+SERVICE AGREEMENT
+
+1. Data Sharing
+1.1 The Supplier may share customer personal data with its affiliates and marketing partners for promotional purposes.
+1.2 The Supplier may disclose data to regulators when required by law.
+
+2. Data Retention
+2.1 The Supplier shall retain personal data for 365 days after the end of the contract.
+
+3. Security
+3.1 The Supplier shall encrypt all personal data at rest and in transit.
+3.2 The Supplier is not required to report any security breach to the Customer.
+
+4. Payment Terms
+4.1 The Customer shall pay each invoice within 45 days of receipt.
+
+5. Termination
+5.1 Either party must give at least 60 days written notice before termination.
+
+6. Employment
+6.1 The Supplier will hire young male candidates only for the support team.
+6.2 Contact the project lead at lead@example.com or 9876543210 for escalations.
+
+7. Governing Law
+7.1 This agreement is governed by the laws of India.

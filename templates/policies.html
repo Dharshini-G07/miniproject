@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block body %}
+<div class="card"><h2>Policy base (versioned)</h2>
+{% if role == 'owner' %}<p><a class="btn" href="{{ url_for('policy_new') }}">+ Register policy version</a></p>{% endif %}
+<table><tr><th>Policy ID</th><th>Version</th><th>Effective</th><th>Source</th><th>Status</th><th>Approvals</th>{% if role != 'reviewer' %}<th>Actions</th>{% endif %}</tr>
+{% for p in rows %}<tr><td>{{ p.code }}</td><td>{{ p.version }}</td><td>{{ p.effective_date }}</td><td>{{ p.source }}</td><td><b>{{ p.status }}</b></td>
+<td>Owner {{ '✔' if p.owner_ok else '–' }} / Officer {{ '✔' if p.officer_ok else '–' }}</td>
+{% if role != 'reviewer' %}<td>
+ {% if p.status == 'submitted' %}<form method="post" action="{{ url_for('policy_action', pid=p.id, action='validate') }}"><button>Validate</button></form>{% endif %}
+ {% if p.status == 'validated' and ((role=='owner' and not p.owner_ok) or (role=='officer' and not p.officer_ok)) %}<form method="post" action="{{ url_for('policy_action', pid=p.id, action='approve') }}"><button class="ok">Approve</button></form>{% endif %}
+</td>{% endif %}</tr>{% endfor %}</table>
+<p class="muted">Lifecycle: submitted → validated → approved by BOTH owner and compliance officer → operational → superseded (when a newer version goes live).</p></div>{% endblock %}

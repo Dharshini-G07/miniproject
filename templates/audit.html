@@ -1,0 +1,30 @@
+{% extends 'base.html' %}{% block body %}
+<div class="card">
+ <h2>Audit #{{ a.id }} - {{ a.filename }}</h2>
+ <p>Policy: <b>{{ label }}</b> &nbsp; status: <b>{{ pol.status }}</b>
+ {% if pol.status == 'superseded' %}<span class="badge Non-Compliant">newer policy version exists - ask owner/officer to authorise a re-audit</span>{% endif %}</p>
+ <p>Filter:
+  <a href="{{ url_for('audit_view', aid=a.id) }}">All</a> |
+  <a href="{{ url_for('audit_view', aid=a.id, v='Non-Compliant') }}">Non-Compliant</a> |
+  <a href="{{ url_for('audit_view', aid=a.id, v='Needs Review') }}">Needs Review</a> |
+  <a href="{{ url_for('audit_view', aid=a.id, v='Compliant') }}">Compliant</a>
+  &nbsp; <a class="btn" href="{{ url_for('export', aid=a.id) }}">Export CSV</a>
+  <form method="post" action="{{ url_for('erase', aid=a.id) }}" style="display:inline" onsubmit="return confirm('Erase stored clause text?')"><button class="grey">Erase clause text</button></form></p>
+</div>
+{% for i in items %}
+<div class="card clause v-{{ i.final_verdict|replace(' ','') }}" id="c{{ i.clause_no }}">
+ <p><b>Clause {{ i.clause_no }}</b> <span class="muted">{{ i.ref }}</span><br>
+ <span class="badge {{ i.final_verdict|replace(' ','') }}">{{ i.final_verdict }}</span>
+ {% if i.final_verdict != i.verdict %}<span class="muted">(AI said: {{ i.verdict }})</span>{% endif %}
+ &nbsp;Severity: <span class="sev-{{ i.severity }}">{{ i.severity }}</span> &nbsp;<span class="muted">Category: {{ i.category }} | match score {{ i.similarity }}</span></p>
+ <p>{{ i.clause }}</p>
+ <p><b>Justification:</b> {{ i.justification }}</p>
+ {% if i.evidence %}<div class="evidence"><b>Policy evidence</b> ({{ i.evidence_ref }}):<br>“{{ i.evidence }}”</div>{% endif %}
+ <form method="post" action="{{ url_for('review', aid=a.id, rid=i.id) }}" class="row">
+  <div><label>Your decision</label><select name="action"><option value="approved">Approve AI result</option><option value="rejected">Reject</option><option value="edited">Edit verdict</option></select></div>
+  <div><label>If editing, new verdict</label><select name="new_verdict"><option>Compliant</option><option>Non-Compliant</option><option>Needs Review</option></select></div>
+  <div style="flex:3"><label>Reason / note</label><input name="note" value="{{ i.reviewer_note or '' }}"></div>
+  <div><button>Save</button></div></form>
+ <p class="muted">Reviewer action: {{ i.reviewer_action }}</p>
+</div>{% else %}<div class="card">No clauses match this filter.</div>{% endfor %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block body %}
+<div class="card"><h2>{{ 'My audits' if role == 'reviewer' else 'All audits (metadata only)' }}</h2>
+{% if not audits %}<p class="muted">No audits yet.{% if role=='reviewer' %} Click <a href="{{ url_for('upload') }}">New audit</a>.{% endif %}</p>{% else %}
+<table><tr><th>#</th><th>Document</th>{% if role != 'reviewer' %}<th>Reviewer</th>{% endif %}<th>Policy / version</th><th>Policy status</th><th>Findings</th><th>Created</th><th></th></tr>
+{% for a in audits %}<tr>
+ <td>{{ a.id }}{% if a.parent_id %}<br><span class="muted">re-audit of #{{ a.parent_id }}</span>{% endif %}</td>
+ <td>{{ a.filename }}</td>{% if role != 'reviewer' %}<td>{{ a.uname }}</td>{% endif %}
+ <td>{{ a.code }} v{{ a.version }}</td>
+ <td>{{ a.pstatus }}{% if a.pstatus == 'superseded' %} <span class="badge Non-Compliant">outdated policy</span>{% endif %}</td>
+ <td class="muted">{% for k,v in stats[a.id].items() %}{{ k }}: {{ v }}<br>{% endfor %}</td>
+ <td>{{ a.created_at }}</td>
+ <td>{% if role == 'reviewer' %}<a class="btn" href="{{ url_for('audit_view', aid=a.id) }}">Open</a>
+     {% elif a.pstatus == 'superseded' %}<form method="post" action="{{ url_for('reaudit', aid=a.id) }}"><button class="grey">Authorise re-audit</button></form>{% endif %}</td>
+</tr>{% endfor %}</table>{% endif %}</div>{% endblock %}

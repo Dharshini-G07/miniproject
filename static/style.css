@@ -1,0 +1,19 @@
+:root{--navy:#1f3a5f;--blue:#2f5597;--ok:#2e8b6f;--bad:#c0392b;--warn:#e07b39;--bg:#f5f7fa}
+*{box-sizing:border-box}body{font-family:Calibri,Segoe UI,Arial,sans-serif;margin:0;background:var(--bg);color:#1a1a1a}
+header{background:var(--navy);color:#fff;padding:12px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+header h1{font-size:18px;margin:0 auto 0 0}header a{color:#fff;text-decoration:none;font-size:15px}
+header a:hover{text-decoration:underline}main{max-width:1100px;margin:24px auto;padding:0 16px}
+.card{background:#fff;border:1px solid #d9dee5;border-radius:10px;padding:18px;margin-bottom:16px}
+h2{margin-top:0;color:var(--navy)}table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px}td{padding:8px;border-bottom:1px solid #e3e7ec;vertical-align:top}
+input,select,textarea{padding:8px;border:1px solid #b9c1cc;border-radius:6px;font:inherit;width:100%}
+label{display:block;margin:10px 0 4px;font-weight:600}
+button,.btn{background:var(--blue);color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font:inherit;text-decoration:none;display:inline-block}
+button.ok{background:var(--ok)}button.bad{background:var(--bad)}button.grey{background:#5b6b7a}
+.badge{padding:2px 10px;border-radius:12px;color:#fff;font-size:13px;font-weight:600;white-space:nowrap}
+.Compliant{background:var(--ok)}.Non-Compliant{background:var(--bad)}.NeedsReview{background:#7a4fa3}
+.sev-High{color:var(--bad);font-weight:700}.sev-Medium{color:var(--warn);font-weight:700}
+.flash{padding:10px 14px;border-radius:6px;margin-bottom:12px}.flash.ok{background:#dff3ea}.flash.err{background:#fbe3e0}
+.clause{border-left:5px solid #b9c1cc}.clause.v-Compliant{border-color:var(--ok)}.clause.v-Non-Compliant{border-color:var(--bad)}.clause.v-NeedsReview{border-color:#7a4fa3}
+.evidence{background:#eef3fb;border-radius:6px;padding:8px;margin:6px 0}.muted{color:#5b6b7a;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:140px}

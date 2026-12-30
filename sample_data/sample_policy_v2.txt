@@ -1,0 +1,18 @@
+DATA AND CONTRACT POLICY
+
+1. Data Sharing
+1.1 Personal data shall not be shared with or disclosed to any third party without the prior written consent of the data subject.
+1.2 Data may be disclosed to regulators when required by law.
+
+2. Data Retention
+2.1 Personal data shall be retained for no more than 60 days after the end of the contract and must then be securely deleted.
+
+3. Security
+3.1 All personal data must be encrypted at rest and in transit.
+3.2 Any security breach must be reported to the customer immediately.
+
+4. Payment Terms
+4.1 Invoices shall be paid within 30 days of receipt.
+
+5. Termination
+5.1 Either party must give at least 30 days written notice before termination.

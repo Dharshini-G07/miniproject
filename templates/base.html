@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy-First Multi-Agent Document Auditor</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header>
+  <h1>Privacy-First Multi-Agent AI Document Auditor</h1>
+  {% if user %}
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    {% if role == 'reviewer' %}<a href="{{ url_for('upload') }}">New audit</a>{% endif %}
+    <a href="{{ url_for('policies') }}">Policies</a>
+    {% if role in ('owner','officer') %}<a href="{{ url_for('logs') }}">Audit log</a>{% endif %}
+    <span>{{ user }} ({{ role }})</span><a href="{{ url_for('logout') }}">Logout</a>
+  {% endif %}
+</header>
+<main>
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block body %}{% endblock %}
+</main></body></html>

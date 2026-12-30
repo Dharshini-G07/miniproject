@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block body %}
+<div class="card"><h2>Register a policy version</h2>
+<form method="post" enctype="multipart/form-data">
+ <div class="row"><div><label>Policy ID</label><input name="code" placeholder="DP-001" required></div>
+ <div><label>Version</label><input name="version" placeholder="1" required></div>
+ <div><label>Effective date</label><input type="date" name="effective_date" required></div></div>
+ <label>Source</label><input name="source" placeholder="e.g. Compliance dept / approved by board">
+ <label>Upload policy text file (.txt)</label><input type="file" name="file" accept=".txt">
+ <label>...or paste the policy text</label>
+ <textarea name="text" rows="12" placeholder="1. Data Sharing&#10;1.1 Personal data shall not be shared ..."></textarea>
+ <p class="muted">Use numbered headings (1. Heading) followed by the rules; each heading becomes one searchable policy section.</p>
+ <p><button>SUBMIT</button></p></form></div>{% endblock %}

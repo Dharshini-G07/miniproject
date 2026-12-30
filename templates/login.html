@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block body %}
+<div class="card" style="max-width:420px;margin:40px auto">
+  <h2>Member Login</h2>
+  <form method="post">
+    <label>User ID</label><input name="username" required autofocus>
+    <label>Password</label><input name="password" type="password" required>
+    <p><button>LOGIN</button></p>
+  </form>
+  <p class="muted">Demo users: owner / Owner@123 &nbsp;|&nbsp; officer / Officer@123 &nbsp;|&nbsp; reviewer / Review@123</p>
+</div>{% endblock %}

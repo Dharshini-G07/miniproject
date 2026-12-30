@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block body %}
+<div class="card"><h2>New audit</h2>
+{% if not pols %}<p class="muted">No operational policy exists yet. Ask the policy owner and compliance officer to approve one.</p>{% else %}
+<form method="post" enctype="multipart/form-data">
+  <label>Document to audit (.txt, .pdf, .docx - max 10 MB)</label><input type="file" name="document" accept=".txt,.pdf,.docx" required>
+  <label>Policy to audit against (operational versions only)</label>
+  <select name="policy_id">{% for p in pols %}<option value="{{ p.id }}">{{ p.code }} v{{ p.version }} - effective {{ p.effective_date }}</option>{% endfor %}</select>
+  <p><button>START AUDIT</button></p>
+</form>
+<p class="muted">The original file is deleted right after text extraction. Clause text is stored encrypted; the log keeps references only.</p>
+{% endif %}</div>{% endblock %}
